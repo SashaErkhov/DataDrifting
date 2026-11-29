@@ -1,0 +1,96 @@
+\documentclass{beamer}
+\usetheme{metropolis}           % Use metropolis theme
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{Noto Serif}       % или любой другой шрифт с поддержкой кириллицы
+\setmonofont{Noto Sans Mono}
+\usepackage{graphicx}
+
+\title{Data Drifting}
+\date{\today}
+\author{Ерхов Александр Александрович}
+\institute{СПбГУ, ПМ-ПУ, Программирование и информационные технологии}
+\begin{document}
+  \maketitle
+  \section{Вступление}
+  \begin{frame}{Who is this}
+    \begin{figure}[h]
+      \center{\includegraphics[width=1\linewidth]{img/drift.png}}
+    \end{figure}
+    Data Drift - изменение распределения входных данных со временем
+  \end{frame}
+  \begin{frame}{План}
+    \begin{enumerate}
+      \item Классификация
+      \item Детектирование
+      \item Мониторинг
+      \item А как быть?
+    \end{enumerate}
+  \end{frame}
+  \section{Классификация}
+  \begin{frame}{Виды}
+    \begin{enumerate}
+      \item Дрейф концепции (Concept drift) - поменялось отображение
+      \item Ковариантный дрейф (Covariate shift) - поменялось входное распределение (модель в новой среде)
+      \item Приоритетный дрейф (Prior shift) - поменялось выходное распределение
+    \end{enumerate}
+  \end{frame}
+  \begin{frame}{Concept drift}
+    Меняется сама суть того, что модель должна предсказывать: взаимосвязь между признаками и целевой переменной становится другой, 
+    хотя статистическое распределение входных данных может оставаться прежним.
+    \begin{figure}[b]
+      \centering
+      \includegraphics[width=\textwidth, height=4.5cm, keepaspectratio]{img/concept.pdf}
+      \caption{Пример}
+    \end{figure}
+  \end{frame}
+  \begin{frame}{Ковариантный дрейф}
+    Меняется распределение входных признаков, в то время как связь между ними и целевой переменной остаётся неизменной. 
+    Модель продолжает «думать» по старым правилам, но применяет их к новым, незнакомым данным.
+    \begin{figure}[b]
+      \centering
+      \begin{minipage}[b]{0.48\textwidth}
+          \centering
+          \includegraphics[width=\textwidth, height=4.5cm, keepaspectratio]{img/catl.png}
+          \caption{Исходное}
+      \end{minipage}
+      \hfill
+      \begin{minipage}[b]{0.48\textwidth}
+          \centering
+          \includegraphics[width=\textwidth, height=4.5cm, keepaspectratio]{img/catd.png}
+          \caption{Новое}
+      \end{minipage}
+    \end{figure}
+  \end{frame}
+  \begin{frame}{Приоритетный дрифт}
+    Этот тип дрейфа происходит, когда меняется распределение выходных значений или самих классов. 
+    Распределение входных данных и функциональная связь могут оставаться стабильными. 
+    \begin{figure}[b]
+      \centering
+      \includegraphics[width=\textwidth, height=4.5cm, keepaspectratio]{img/trade.png}
+      \caption{Пример}
+    \end{figure}
+  \end{frame}
+  \begin{frame}{Классификация по скорости и характеру}
+    \begin{enumerate}
+      \item Внезапный дрейф (Sudden Drift)
+      \item Постепенный дрейф (Gradual Drift)
+      \item Инкрементальный дрейф (Incremental Drift)
+      \item Циклический дрейф (Сезонный, Reoccurring Concepts)
+    \end{enumerate}
+  \end{frame}
+  \begin{frame}{Классификация по скорости и характеру}
+    \begin{figure}[b]
+      \centering
+      \includegraphics[width=1\linewidth]{img/speed.png}
+      \caption{Объяснение}
+    \end{figure}
+  \end{frame}
+  \section{Детектирование}
+  \begin{frame}{Колмогорова-Смирнова}
+    ddd
+  \end{frame}
+\end{document}

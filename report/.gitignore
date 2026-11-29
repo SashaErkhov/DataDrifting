@@ -1,0 +1,50 @@
+# Основные временные и вспомогательные файлы LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+
+# Дополнительные и пакетные артефакты (minted, glossaries, biblatex и др.)
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.ist
+*.lol
+*.mw
+*.nlo
+*.nls
+*.pyg
+*.thm
+*.xdv
+
+# Кэш minted и временные директории сборки
+_minted*
+build/
+out/
+
+# Итоговые скомпилированные файлы (раскомментируй, если не хранишь PDF/DVI/PS в репозитории)
+# *.pdf
+# *.dvi
+# *.ps
+
+# Системные и редакторские файлы
+.DS_Store
+Thumbs.db
+*.bak
+*.swp
