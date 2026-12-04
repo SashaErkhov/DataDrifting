@@ -91,6 +91,85 @@
   \end{frame}
   \section{Детектирование}
   \begin{frame}{Колмогорова-Смирнова}
-    ddd
+    Критерий Колмогорова-Смирнова (К-С) — это статистический тест, используемый для определения того, происходят ли два набора данных из одного и того же распределения. Он не предполагает какой-либо конкретной формы распределения, что делает его подходящим для широкого спектра приложений. Этот метод часто применяется в ситуациях, когда необходимо проверить, взята ли выборка данных из определенной популяции, или сравнить две разные выборки, чтобы оценить, принадлежат ли они к одному и тому же распределению.
+  \end{frame}
+  \begin{frame}{К-С}
+    В настоящем контексте нам интересна двухвыборочная статистика:\\
+    \begin{center}
+      $H_0: F_1(x) = F_2(x)$\\
+      $D_{n,m} = \sup_{x} |F_{1,n}(x) - F_{2,m}(x)|.$\\
+      $P(\sqrt{n_{eff}}D_{n,m} \leq t) \rightarrow K(t), n_{eff} = \dfrac{nm}{n+m}$\\
+      Для $\alpha = 0.05: \sqrt{n_{eff}}D_{n,m} \approx 1.358$
+    \end{center}
+  \end{frame}
+  \begin{frame}{Пример К-С}
+    \begin{figure}
+      \centering
+      \includegraphics[width=1\linewidth]{img/ks_data_drift.png}
+      \caption{Пример К-С}
+    \end{figure}
+  \end{frame}
+  \begin{frame}{PSI}
+    Индекс стабильности популяции (PSI) — это статистический показатель, используемый для оценки того, насколько изменилось распределение переменной между двумя наборами данных. Он в основном используется для отслеживания изменений категориальных или непрерывных переменных с интервалами во времени. Хотя первоначально он был разработан для мониторинга стабильности кредитных рейтингов в финансовой сфере
+  \end{frame}
+  \begin{frame}{PSI}
+    \[
+      \text{PSI} = \sum_{i=1}^{B} (a_i - e_i) \cdot \ln \frac{a_i}{e_i}
+    \]
+    \begin{enumerate}
+      \item $<0.1$ - существенный изменений нет
+      \item $0.1 - 0.25$ - умеренный сдвиг, нужно присмотреться
+      \item $>0.25$ - значительный сдвиг
+    \end{enumerate}
+  \end{frame}
+  \begin{frame}{Пример PSI}
+    \begin{figure}
+      \centering
+      \includegraphics[width=1\linewidth]{img/psi_data_drift.png}
+      \caption{Пример PSI}
+    \end{figure}
+  \end{frame}
+  \begin{frame}{Другие}
+    \begin{enumerate}
+      \item Chi-Square ($\chi^2$, Хи квадрат)
+      \item Cramer-von Mises
+      \item KL-дивергенция
+      \item Wasserstein Distance
+      \item Метод Пейджа-Хинкли
+    \end{enumerate}
+  \end{frame}
+  \section{Мониторинг}
+  \begin{frame}{Специальное}
+    \begin{enumerate}
+      \item DDM (Drift Detection Method)
+      \item EDDM (Early DDM)
+      \item ADWIN (Adaptive Windowing)
+      \item Evidently AI
+      \item Alibi Detect
+    \end{enumerate}
+  \end{frame}
+  \begin{frame}{База}
+    \begin{figure}
+      \centering
+      \includegraphics[width=1\linewidth]{img/moni.png}
+    \end{figure}
+  \end{frame}
+  \section{А как быть?}
+  \begin{frame}{Уже поздно}
+    Все просто
+    \begin{itemize}
+      \item Переобучение
+      \item Пересмотр признаков
+      \item Полная переработка
+    \end{itemize}
+  \end{frame}
+  \begin{frame}{Специальные меры против дрейфа}
+    \begin{itemize}
+      \item Ансамбли моделей
+      \item Онлайн-обучение
+      \item Модели с забыванием
+      \item Инженерия признаков
+      \item Борьба с сезонностью
+    \end{itemize}
   \end{frame}
 \end{document}
