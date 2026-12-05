@@ -8,6 +8,7 @@
 \setmainfont{Noto Serif}       % или любой другой шрифт с поддержкой кириллицы
 \setmonofont{Noto Sans Mono}
 \usepackage{graphicx}
+\usepackage{hyperref}
 
 \title{Data Drifting}
 \date{\today}
@@ -139,6 +140,12 @@
     \end{enumerate}
   \end{frame}
   \section{Мониторинг}
+  \begin{frame}{База}
+    \begin{figure}
+      \centering
+      \includegraphics[width=1\linewidth]{img/moni.png}
+    \end{figure}
+  \end{frame}
   \begin{frame}{Специальное}
     \begin{enumerate}
       \item DDM (Drift Detection Method)
@@ -147,12 +154,6 @@
       \item Evidently AI
       \item Alibi Detect
     \end{enumerate}
-  \end{frame}
-  \begin{frame}{База}
-    \begin{figure}
-      \centering
-      \includegraphics[width=1\linewidth]{img/moni.png}
-    \end{figure}
   \end{frame}
   \section{А как быть?}
   \begin{frame}{Уже поздно}
@@ -170,6 +171,14 @@
       \item Модели с забыванием
       \item Инженерия признаков
       \item Борьба с сезонностью
+    \end{itemize}
+  \end{frame}
+  \begin{frame}{Источники}
+    \begin{itemize}
+      \item \href{https://habr.com/ru/companies/glowbyte/articles/681772/}{Еще критерии}
+      \item \href{https://habr.com/ru/companies/otus/articles/1000842/?ysclid=mx1w9tb6n0860562758}{Хабр}
+      \item \href{https://mws.ru/blog/drejf-dannyh-kak-obnaruzhit-i-obezvredit-ugrozu-dlya-ml-modelej/?ysclid=mx1wbnxnyz562694050}{МТС}
+      \item \href{https://youtu.be/ix3XCTglkIc?si=tUR2Ods99zvUR8RB}{Conpect vs Data}
     \end{itemize}
   \end{frame}
 \end{document}
